@@ -7,6 +7,9 @@ A Flutter User Interface template of a Concession Ordering Application.
 <a href="./app-release.apk"><img src="https://playerzon.com/asset/download.png" width="200"></img></a>
 
 Give a star⭐ to the repo if you like what you see😉.
+
+## ![developer](https://img.shields.io/badge/Developed%20By%20%3A-Sherida%20Providence-blue) | [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/asptechinc)
+
 # 🎥 Demo
 ![demo](./appicon.jpg)
 
