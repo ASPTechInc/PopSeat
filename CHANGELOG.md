@@ -14,7 +14,7 @@ First open-source release of PopSeat, a concession ordering application built wi
 - **Backups** - Save your settings and cart to a `.backup` file and restore them later.
 - **Automatic updates** - Turn them on to get new versions from GitHub. Not in the F-Droid version,
   which F-Droid updates.
-- **Showtime** - Open the cinema's website in an in-application browser.
+- **Showtime** - Open the cinema's website in a browser inside the application.
 - **About** - Read what's new, the privacy policy and the licences inside the application.
 
 ## Changes since the 2019 version
@@ -24,7 +24,6 @@ First open-source release of PopSeat, a concession ordering application built wi
 - Removed `flutter_web_browser`, `fluttertoast`, `smooth_star_rating`, `html`, `page_transition`,
   `search_widget` and `rflutter_alert`. They were unused or replaced by `url_launcher` and
   built-in Flutter widgets.
-- Renamed the application from Dynamic Cinema to PopSeat.
 - Changed the application ID to `com.asptechinc.popseat`. It installs as a new application next to the 2019
   build.
 - Fixed checkout, which failed because product types could not be saved.

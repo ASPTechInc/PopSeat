@@ -39,18 +39,18 @@ fi
 # the Flutter SDK's own packages are skipped: F-Droid builds the SDK from source.
 PACKAGE_DIRS=$(python3 - <<'EOF'
 import json, os, pathlib, urllib.parse
-config_path = pathlib.Path(".dart_tool/package_config.json").resolve()
+config_path = pathlib.Path('.dart_tool/package_config.json').resolve()
 config = json.loads(config_path.read_text())
 
 def to_path(uri):
-    if uri.startswith("file://"):
+    if uri.startswith('file://'):
         return urllib.parse.unquote(urllib.parse.urlparse(uri).path)
     return os.path.normpath(os.path.join(config_path.parent, uri))
 
-flutter_root = to_path(config["flutterRoot"]) + os.sep if "flutterRoot" in config else None
-for pkg in config["packages"]:
-    path = to_path(pkg["rootUri"])
-    if pkg["name"] == "popseat" or (flutter_root and path.startswith(flutter_root)):
+flutter_root = to_path(config['flutterRoot']) + os.sep if 'flutterRoot' in config else None
+for pkg in config['packages']:
+    path = to_path(pkg['rootUri'])
+    if pkg['name'] == 'popseat' or (flutter_root and path.startswith(flutter_root)):
         continue
     print(f"{pkg['name']}\t{path}")
 EOF

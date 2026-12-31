@@ -41,7 +41,7 @@
 PopSeat is a concession ordering application that is built with Flutter. Cinema-goers enter their seat
 number, choose food and drinks from the menu and place an order without leaving their seat.
 
-Any cinema can use it: run an [order server](server/README.md) with your menu and customers
+Any cinema can use it: run an [order server](server/README.md) with your menu. Customers then
 enter its address in the application. Without a server, the application shows a sample menu. It takes no payments.
 
 Give the repository a star if you like what you see.
@@ -57,10 +57,10 @@ Give the repository a star if you like what you see.
 - **Product page**: a larger picture, the price, the quantity and a star rating, which is not saved or
   sent
 - **Cart**: change quantities, remove products, see the total and check out
-- **Showtime**: opens the cinema's website in an in-application browser. The sample menu opens
+- **Showtime**: opens the cinema's website in a browser inside the application. The sample menu opens
   [Palace Amusement](https://www.palaceamusement.com/)
 - **Your order server**: set its address in the application. The menu, prices, currency and website come
-  from the server, so a cinema does not need its version of the application
+  from the server, so a cinema does not need a separate version of the application
 - **Themes**: system, light or dark
 - **Backups**: save your settings and cart to a `.backup` file and restore them on any phone
 - **Automatic updates**: off by default. When you turn it on, the application checks GitHub once a day, checks
@@ -83,7 +83,7 @@ Ideas for later versions. [Contributions](CONTRIBUTING.md) are welcome:
 - **Staff application**: a simple screen for staff to see and complete orders, instead of PocketBase's dashboard
 - **Scan the seat code**: read the code on the seat with the camera, using a free software scanner
 - **Allergens and diets**: show what a product contains and filter the menu
-- **Menu pictures and tabs from the server**: let cinemas use their pictures and categories
+- **Menu pictures and tabs from the server**: let each cinema add pictures and categories
 - **Several cinemas**: save more than one order server and switch between them
 - **Tablets and landscape**: make better use of wide screens
 - **Reproducible builds**: let anyone confirm that a released APK matches the source code
@@ -280,7 +280,6 @@ compatible metadata, so the store listing, descriptions and changelogs are kept 
 
 ## Credits
 
-- PopSeat was called Dynamic Cinema until its first open-source release.
 - PopSeat began in 2019 from [Fryo](https://github.com/ahkohd/FlutterGrocery-ShoppingAppUI) by Victor
   Aremu (MIT licence, Copyright (c) 2010-2019 Victor Aremu). The application has been rewritten since then.
 - Fonts: [Poppins](https://fonts.google.com/specimen/Poppins) and

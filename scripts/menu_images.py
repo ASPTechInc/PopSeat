@@ -16,28 +16,28 @@ from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image
 
-NOTO_VERSION = "v2026-09-24-unicode18_0"
+NOTO_VERSION = 'v2026-09-24-unicode18_0'
 SOURCE = (
-    "https://raw.githubusercontent.com/googlefonts/noto-emoji/"
-    f"{NOTO_VERSION}/2D/png/512/emoji_u%s.png"
+    'https://raw.githubusercontent.com/googlefonts/noto-emoji/'
+    f'{NOTO_VERSION}/2D/png/512/emoji_u%s.png'
 )
-OUTPUT = pathlib.Path("assets/images")
+OUTPUT = pathlib.Path('assets/images')
 BLUE = (1, 142, 219)  # primaryColor in lib/src/shared/colors.dart
-ICON = pathlib.Path("assets/icon/appicon.png")
+ICON = pathlib.Path('assets/icon/appicon.png')
 
 DRAWINGS = {
-    "bacon": "1f953", "bear": "1f9f8", "beer": "1f37a", "box": "1f9c3",
-    "burger": "1f354", "cake": "1f370", "candy": "1f36c", "cheese": "1f9c0",
-    "chocolate": "1f36b", "clapper": "1f3ac", "cocktail": "1f378",
-    "coffee": "2615", "cookie": "1f36a", "corn": "1f33d", "cupcake": "1f9c1",
-    "dish": "1f372", "doughnut": "1f369", "drink": "1f964",
-    "fish": "1f41f", "fishcake": "1f365", "fries": "1f35f", "glass": "1f943",
-    "grapes": "1f347", "helmet": "1fa96", "hotdog": "1f32d", "lemon": "1f34b",
-    "milkshake": "1f95b", "nuggets": "1f357",
-    "patty": "1f95f", "peanuts": "1f95c", "pizza": "1f355",
-    "popcorn": "1f37f", "potato": "1f954", "salad": "1f957", "taco": "1f32e",
-    "tea": "1f375", "toy": "1f916", "water": "1f4a7", "wine": "1f377",
-    "wheat": "1f33e", "ice": "1f9ca", "rainbow": "1f308", "orange": "1f34a",
+    'bacon': '1f953', 'bear': '1f9f8', 'beer': '1f37a', 'box': '1f9c3',
+    'burger': '1f354', 'cake': '1f370', 'candy': '1f36c', 'cheese': '1f9c0',
+    'chocolate': '1f36b', 'clapper': '1f3ac', 'cocktail': '1f378',
+    'coffee': '2615', 'cookie': '1f36a', 'corn': '1f33d', 'cupcake': '1f9c1',
+    'dish': '1f372', 'doughnut': '1f369', 'drink': '1f964',
+    'fish': '1f41f', 'fishcake': '1f365', 'fries': '1f35f', 'glass': '1f943',
+    'grapes': '1f347', 'helmet': '1fa96', 'hotdog': '1f32d', 'lemon': '1f34b',
+    'milkshake': '1f95b', 'nuggets': '1f357',
+    'patty': '1f95f', 'peanuts': '1f95c', 'pizza': '1f355',
+    'popcorn': '1f37f', 'potato': '1f954', 'salad': '1f957', 'taco': '1f32e',
+    'tea': '1f375', 'toy': '1f916', 'water': '1f4a7', 'wine': '1f377',
+    'wheat': '1f33e', 'ice': '1f9ca', 'rainbow': '1f308', 'orange': '1f34a',
 }
 
 PICTURES = """
@@ -101,7 +101,7 @@ milkshake rainbow
 milkshake wheat
 water
 wine
-""".split("\n")[1:-1]
+""".split('\n')[1:-1]
 
 # Drawing size and top-left corners on a 512 px square, by number of drawings
 LAYOUTS = {
@@ -114,7 +114,7 @@ LAYOUTS = {
 
 def download(name):
     with urllib.request.urlopen(SOURCE % DRAWINGS[name], timeout=60) as reply:
-        return name, Image.open(io.BytesIO(reply.read())).convert("RGBA")
+        return name, Image.open(io.BytesIO(reply.read())).convert('RGBA')
 
 
 def paste(canvas, drawing, size, corner):
@@ -123,7 +123,7 @@ def paste(canvas, drawing, size, corner):
 
 
 def save(picture, name):
-    picture.save(OUTPUT / f"{name}.webp", quality=90, method=6)
+    picture.save(OUTPUT / f'{name}.webp', quality=90, method=6)
 
 
 def main():
@@ -134,19 +134,19 @@ def main():
     for picture in PICTURES:
         names = picture.split()
         size, corners = LAYOUTS[len(names)]
-        canvas = Image.new("RGBA", (512, 512))
+        canvas = Image.new('RGBA', (512, 512))
         for name, corner in zip(names, corners):
             paste(canvas, drawings[name], size, corner)
-        save(canvas, "_".join(names))
+        save(canvas, '_'.join(names))
 
-    icon = Image.new("RGBA", (1024, 1024), BLUE)
-    paste(icon, drawings["popcorn"], 640, (192, 192))
+    icon = Image.new('RGBA', (1024, 1024), BLUE)
+    paste(icon, drawings['popcorn'], 640, (192, 192))
     ICON.parent.mkdir(parents=True, exist_ok=True)
-    icon.convert("RGB").save(ICON, optimize=True)
+    icon.convert('RGB').save(ICON, optimize=True)
 
     # Faint, staggered drawings on a clear background, for light and dark themes
-    background = Image.new("RGBA", (1080, 1920))
-    pattern = ["popcorn", "drink", "clapper", "hotdog", "doughnut", "pizza"]
+    background = Image.new('RGBA', (1080, 1920))
+    pattern = ['popcorn', 'drink', 'clapper', 'hotdog', 'doughnut', 'pizza']
     for row in range(8):
         for column in range(-1, 5):
             name = pattern[(row * 2 + column) % len(pattern)]
@@ -154,9 +154,9 @@ def main():
             if corner[0] < 0:
                 continue
             paste(background, drawings[name], 160, corner)
-    background.putalpha(background.getchannel("A").point(lambda a: a * 22 // 100))
-    save(background, "background")
+    background.putalpha(background.getchannel('A').point(lambda a: a * 22 // 100))
+    save(background, 'background')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

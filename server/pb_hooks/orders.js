@@ -18,40 +18,40 @@ function seatCode(seat, secret) {
  * whose code they have not seen.
  */
 function readSeat(text) {
-  if (typeof text !== "string") throw new BadRequestError("Invalid seat.")
-  const secret = $os.getenv("SEAT_SECRET")
-  const parts = text.trim().split("-") // The seat, then its code
+  if (typeof text !== 'string') throw new BadRequestError('Invalid seat.')
+  const secret = $os.getenv('SEAT_SECRET')
+  const parts = text.trim().split('-') // The seat, then its code
   const seat = parts[0].toUpperCase()
-  if (!/^[A-Z0-9]{2,10}$/.test(seat)) throw new BadRequestError("Invalid seat.")
+  if (!/^[A-Z0-9]{2,10}$/.test(seat)) throw new BadRequestError('Invalid seat.')
   if (!secret) {
-    if (parts.length !== 1) throw new BadRequestError("Invalid seat.")
+    if (parts.length !== 1) throw new BadRequestError('Invalid seat.')
     return seat
   }
   // $security.equal takes the same time for every wrong code, so the time
   // does not reveal how much of a guess was right
-  const code = (parts[1] || "").toLowerCase()
+  const code = (parts[1] || '').toLowerCase()
   if (parts.length !== 2 || !$security.equal(code, seatCode(seat, secret))) {
-    throw new BadRequestError("Invalid seat code.")
+    throw new BadRequestError('Invalid seat code.')
   }
   return seat
 }
 
 /** The random text the application gives each order, so that a repeat is recognised. */
 function readKey(text) {
-  if (typeof text !== "string" || !/^[0-9a-f]{32}$/.test(text)) {
-    throw new BadRequestError("Invalid key.")
+  if (typeof text !== 'string' || !/^[0-9a-f]{32}$/.test(text)) {
+    throw new BadRequestError('Invalid key.')
   }
   return text
 }
 
 /** The order saved with this key or null. */
 function findByKey(key) {
-  return $app.findRecordsByFilter("orders", "key = {:key}", "", 1, 0, { key })[0] || null
+  return $app.findRecordsByFilter('orders', 'key = {:key}', '', 1, 0, { key })[0] || null
 }
 
 /** The time some milliseconds ago, as PocketBase stores it: a space, not a T. */
 function timeAgo(milliseconds) {
-  return new Date(Date.now() - milliseconds).toISOString().replace("T", " ")
+  return new Date(Date.now() - milliseconds).toISOString().replace('T', ' ')
 }
 
 /**
@@ -59,10 +59,10 @@ function timeAgo(milliseconds) {
  * same IP address.
  */
 function checkSeatLimit(seat) {
-  const recent = $app.countRecords("orders", $dbx.exp(
-    "seat = {:seat} AND created > {:since}", { seat, since: timeAgo(60 * 1000) }))
+  const recent = $app.countRecords('orders', $dbx.exp(
+    'seat = {:seat} AND created > {:since}', { seat, since: timeAgo(60 * 1000) }))
   if (recent >= MAX_PER_SEAT) {
-    throw new TooManyRequestsError("Too many orders for this seat.")
+    throw new TooManyRequestsError('Too many orders for this seat.')
   }
 }
 
@@ -73,16 +73,16 @@ function readItems(items) {
     for (const item of section.items) menu[item.name] = item.price
   }
   if (!Array.isArray(items) || !items.length || items.length > MAX_LINES) {
-    throw new BadRequestError("Invalid items.")
+    throw new BadRequestError('Invalid items.')
   }
   return items.map((item) => {
     const name = item && item.name
     const quantity = item && item.quantity
-    if (typeof name !== "string" || !Object.keys(menu).includes(name)) {
-      throw new BadRequestError("Unknown product.")
+    if (typeof name !== 'string' || !Object.keys(menu).includes(name)) {
+      throw new BadRequestError('Unknown product.')
     }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
-      throw new BadRequestError("Invalid quantity.")
+      throw new BadRequestError('Invalid quantity.')
     }
     return { name, quantity, price: menu[name] }
   })

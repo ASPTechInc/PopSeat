@@ -81,7 +81,7 @@ android {
 }
 
 // `flutter build apk --split-per-abi` makes one APK per processor type. Each needs
-// its version code and F-Droid needs those of a new version to be higher than
+// a different version code and F-Droid needs those of a new version to be higher than
 // all those of the version before: 1.0.0+1 becomes 11, 12 and 13. Keep this in step
 // with VercodeOperation in metadata/com.asptechinc.popseat.yml.
 val abiVersionCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86_64" to 3)
