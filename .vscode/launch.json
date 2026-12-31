@@ -1,13 +1,42 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Flutter",
-            "request": "launch",
-            "type": "dart"
-        }
-    ]
+  // Run PopSeat from the Run and Debug panel (F5).
+  // Needs the Dart and Flutter extensions.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PopSeat (selected device)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "PopSeat (Emulator)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "emulator-5554",
+      "preLaunchTask": "Start emulator"
+    },
+    {
+      "name": "PopSeat (Profile mode)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "profile"
+    },
+    {
+      // Without the updater
+      "name": "PopSeat (F-Droid version)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": ["--dart-define=FDROID_BUILD=true"]
+    },
+    {
+      "name": "All tests",
+      "request": "launch",
+      "type": "dart",
+      "program": "test/"
+    }
+  ]
 }

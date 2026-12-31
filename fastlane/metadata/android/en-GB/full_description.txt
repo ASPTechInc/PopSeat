@@ -1,0 +1,18 @@
+PopSeat is a free and open-source (FOSS) concession ordering application for cinemas. Enter your seat number, choose your snacks and place your order without missing the film.
+
+Key Features:
+- Seat number: Orders are linked to your seat.
+- Combos: Popcorn, hot dog and meal combos.
+- Sweets and drinks: Browse them by picture and price.
+- Search: Find products by name.
+- Product page: Choose the quantity.
+- Cart: Change or remove products before you order.
+- Your order server: Enter your cinema's address to see its menu, prices and website.
+- System, light and dark themes.
+- Backups: Save your settings and cart to a file and restore them.
+- What's new, the privacy policy and the licences are shown inside the application.
+- Works with screen readers and large text.
+- Showtime: Open the cinema's website.
+- No account, ads or tracking.
+
+The application starts with a sample menu. To place orders, enter the address of an order server in Settings. The server is free software too, so any cinema can run one. Only the cinema's staff can read orders. PopSeat does not take payments. Do not enter personal information as your seat number.

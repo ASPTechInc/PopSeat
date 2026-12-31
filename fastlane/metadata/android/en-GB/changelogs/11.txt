@@ -1,0 +1,10 @@
+First open-source release of PopSeat!
+- Order by seat number.
+- Popcorn, hot dog and meal combos, sweets and drinks.
+- Search the menu.
+- Cart with quantities and checkout.
+- Use your cinema's order server and menu.
+- System, light and dark themes.
+- Backup files for your settings and cart.
+- Link to the cinema's website for showtimes.
+- No account, ads or tracking.

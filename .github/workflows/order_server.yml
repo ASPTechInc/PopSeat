@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Tests the order server in server/ and publishes it as a container image:
+#   ghcr.io/asptechinc/popseat-orders
+# GitHub stores the image but cannot run it. See server/README.md for hosting.
+#
+# Pull requests only test the server. It is published only when a version tag is
+# pushed, together with the application release (release.yml):
+#
+# e.g. git tag v1.0.0
+#      git push origin v1.0.0
+#
+# Actions are pinned to a commit, because a tag can be moved to other code.
+# Dependabot updates the commit and the version next to it.
+name: Order server
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths: ["server/**", ".github/workflows/order_server.yml"]
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Test and publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/asptechinc/popseat-orders
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag is on main branch
+        if: github.event_name == 'push'
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/main"; then
+            echo "Error: tag $GITHUB_REF_NAME does not point to a commit contained in main."
+            exit 1
+          fi
+
+      - name: Build image
+        run: |
+          docker build --network host \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$IMAGE:latest" server
+
+      - name: Test the running server
+        env:
+          ADMIN_EMAIL: admin@example.com
+        run: |
+          set -euo pipefail
+          ADMIN_PASSWORD="$(openssl rand -hex 16)"
+          SEAT_SECRET="$(openssl rand -hex 32)"
+          export ADMIN_PASSWORD SEAT_SECRET
+
+          docker run --detach --name orders --network host \
+            --env SEAT_SECRET "$IMAGE:latest" serve --http=127.0.0.1:8090
+          docker exec orders pocketbase --dir=/data \
+            superuser upsert "$ADMIN_EMAIL" "$ADMIN_PASSWORD"
+          SEAT="$(docker exec orders pocketbase --dir=/data \
+            --hooksDir=/app/pb_hooks seat-codes A12 2>&1)"
+          export SEAT
+          server/smoke_test.sh http://127.0.0.1:8090
+
+      - name: Show the server log
+        if: failure()
+        run: docker logs orders
+
+      - name: Publish image
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag "$IMAGE:latest" "$IMAGE:$GITHUB_REF_NAME"
+          docker push --all-tags "$IMAGE"

@@ -2,12 +2,20 @@
 *.class
 *.log
 *.pyc
+__pycache__/
 *.swp
-.DS_Store
 .atom/
 .buildlog/
 .history
 .svn/
+.swiftpm/
+migrate_working_dir/
+
+# Mac/Linux/Windows
+.DS_Store
+.directory
+Thumbs.db
+desktop.ini
 
 # IntelliJ related
 *.iml
@@ -15,26 +23,45 @@
 *.iws
 .idea/
 
-# Visual Studio Code related
-.vscode/
-
 # Flutter/Dart/Pub related
 **/doc/api/
 .dart_tool/
 .flutter-plugins
+.flutter-plugins-dependencies
 .packages
 .pub-cache/
 .pub/
+.widget_preview/
 /build/
+/coverage/
+app.*.symbols
+app.*.map.json
 
 # Android related
-**/android/**/gradle-wrapper.jar
 **/android/.gradle
+**/android/.kotlin
+**/android/**/.cxx/
 **/android/captures/
+**/android/**/gradle-wrapper.jar
 **/android/gradlew
 **/android/gradlew.bat
 **/android/local.properties
 **/android/**/GeneratedPluginRegistrant.java
+*.apk
+*.aab
+*.aar
+*.hprof
+
+# Secrets (keystores, signing config, etc.)
+*.jks
+*.keystore
+key.properties
+keystore.properties
+keystore.base64
+*.p8
+*.p12
+*.mobileprovision
+*.pem
 
 # iOS/XCode related
 **/ios/**/*.mode1v3
@@ -53,18 +80,30 @@
 **/ios/**/profile
 **/ios/**/xcuserdata
 **/ios/.generated/
+**/ios/Flutter/.last_build_id
 **/ios/Flutter/App.framework
 **/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
 **/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
 **/ios/Flutter/app.flx
 **/ios/Flutter/app.zip
 **/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
 **/ios/ServiceDefinitions.json
 **/ios/Runner/GeneratedPluginRegistrant.*
+
+# 'act' files (a local GitHub workflow test tool)
+.vars
+.secrets
+.env
+.env.*
 
 # Exceptions to above rules.
 !**/ios/**/default.mode1v3
 !**/ios/**/default.mode2v3
 !**/ios/**/default.pbxuser
 !**/ios/**/default.perspectivev3
-!/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
+
+# Order server data
+/server/pb_data/

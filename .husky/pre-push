@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Runs before every push, with the same checks as CI. Skip it in an emergency
+# with `git push --no-verify`.
+set -e
+
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test

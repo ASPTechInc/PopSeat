@@ -1,0 +1,113 @@
+{
+  "currency": "¥",
+  "website": "https://www.palaceamusement.com/",
+  "sections": [
+    {
+      "tab": "combos",
+      "title": "Popcorn",
+      "items": [
+        {"name": "Jumbo Popcorn, Drink & Nuggets", "price": 25.0, "image": "popcorn_drink_nuggets"},
+        {"name": "Jumbo Popcorn, Medium Drink & Candy", "price": 33.0, "image": "popcorn_drink_candy"},
+        {"name": "Large Popcorn, Drinks, Nuggets & Fries", "price": 22.0, "image": "popcorn_drink_nuggets_fries"},
+        {"name": "Large Popcorn, Toy & Drink", "price": 25.0, "image": "popcorn_drink_toy"},
+        {"name": "Jumbo Popcorn", "price": 23.0, "image": "popcorn"},
+        {"name": "Jumbo Popcorn and Drinks", "price": 20.0, "image": "popcorn_drink_drink"},
+        {"name": "Large Popcorn, Toy & Medium Drinks", "price": 25.66, "image": "popcorn_drink_helmet"},
+        {"name": "Popcorn Family Combo", "price": 37.4, "image": "popcorn_popcorn_drink_drink"},
+        {"name": "Regular Popcorn & Drink", "price": 18.5, "image": "popcorn_drink"},
+        {"name": "Regular Popcorn & Drinks", "price": 15.0, "image": "popcorn_drink_drink"},
+        {"name": "Small Popcorn & Drink", "price": 12.3, "image": "popcorn_drink"}
+      ]
+    },
+    {
+      "tab": "combos",
+      "title": "Hot Dog",
+      "items": [
+        {"name": "Hot Dog & Fries", "price": 5.5, "image": "hotdog_fries"},
+        {"name": "Hot Dog, Drink & Patties", "price": 11.0, "image": "hotdog_drink_patty"},
+        {"name": "Hot Dog, Fries & Drink", "price": 12.3, "image": "hotdog_fries_drink"},
+        {"name": "Hot Dogs, Corn Chips & Drink", "price": 13.2, "image": "hotdog_corn_drink"},
+        {"name": "Hot Dogs, Potato Crisps & Drink", "price": 13.21, "image": "hotdog_potato_drink"},
+        {"name": "Hot Dogs & Pizza Slice", "price": 14.3, "image": "hotdog_hotdog_pizza"},
+        {"name": "Hot Dogs, Fries & Drink", "price": 15.0, "image": "hotdog_hotdog_fries_drink"},
+        {"name": "2 Hot Dogs", "price": 8.0, "image": "hotdog_hotdog"},
+        {"name": "3 Hot Dogs", "price": 12.5, "image": "hotdog_hotdog_hotdog"}
+      ]
+    },
+    {
+      "tab": "combos",
+      "title": "Meal",
+      "items": [
+        {"name": "Bacon & Cheese Burger", "price": 8.0, "image": "bacon_cheese_burger"},
+        {"name": "Burger & Drink", "price": 11.5, "image": "burger_drink"},
+        {"name": "Burger, Drink & Fries", "price": 15.5, "image": "burger_drink_fries"},
+        {"name": "Corn Dog Poutines", "price": 9.3, "image": "hotdog_corn_fries"},
+        {"name": "Cheesy Dish & Drink", "price": 18.0, "image": "dish_cheese_drink"},
+        {"name": "Fish Cakes", "price": 5.5, "image": "fishcake"},
+        {"name": "Pizza Slice", "price": 6.0, "image": "pizza"},
+        {"name": "Pizza Slice & Salad", "price": 29.33, "image": "pizza_salad"},
+        {"name": "Pizza Slices & Drink", "price": 8.0, "image": "pizza_pizza_drink"},
+        {"name": "Fish Tacos, Cheese Nachos, Drink", "price": 16.5, "image": "taco_fish_cheese_drink"},
+        {"name": "Tacos, Hot Dog, Small Drink & Crisps", "price": 23.1, "image": "taco_hotdog_drink_potato"}
+      ]
+    },
+    {
+      "tab": "sweets",
+      "title": "Sweets",
+      "items": [
+        {"name": "Peanut Butter Crunch Bar", "price": 5.5, "image": "chocolate_peanuts"},
+        {"name": "Cake Slice", "price": 4.5, "image": "cake"},
+        {"name": "Cheese Puffs", "price": 7.5, "image": "cheese_corn"},
+        {"name": "Chocolate Chip Cookies", "price": 8.3, "image": "cookie"},
+        {"name": "Chocolate Covered Raisins", "price": 10.0, "image": "chocolate_grapes"},
+        {"name": "Fruit Gumdrops", "price": 8.0, "image": "candy"},
+        {"name": "Doughnut", "price": 4.5, "image": "doughnut"},
+        {"name": "Corn Chips", "price": 5.3, "image": "corn"},
+        {"name": "Gummy Bears", "price": 5.35, "image": "bear"},
+        {"name": "Milk Chocolate Bar", "price": 29.0, "image": "chocolate"},
+        {"name": "Cupcakes", "price": 6.0, "image": "cupcake"},
+        {"name": "Chocolate Wafer", "price": 4.5, "image": "chocolate_cookie"},
+        {"name": "Crunchy Candy", "price": 9.0, "image": "candy_rainbow"},
+        {"name": "Chocolate Nuggets", "price": 5.6, "image": "chocolate"},
+        {"name": "Sandwich Cookies", "price": 5.5, "image": "cookie"},
+        {"name": "Peanut Butter Candy", "price": 7.0, "image": "chocolate_peanuts"},
+        {"name": "Rainbow Candy", "price": 5.0, "image": "candy_rainbow"},
+        {"name": "Fruit Chews", "price": 6.5, "image": "candy_orange"},
+        {"name": "Peanut & Caramel Bar", "price": 9.5, "image": "chocolate_peanuts"},
+        {"name": "Caramel Cookie Bar", "price": 8.3, "image": "chocolate_cookie"},
+        {"name": "Fruit Snacks", "price": 27.3, "image": "candy_grapes"}
+      ]
+    },
+    {
+      "tab": "drinks",
+      "title": "Drinks",
+      "items": [
+        {"name": "Iced Tea", "price": 9.34, "image": "tea_ice"},
+        {"name": "Latte", "price": 9.4, "image": "coffee"},
+        {"name": "Bottled Cola", "price": 5.11, "image": "drink"},
+        {"name": "Canned Cola", "price": 6.0, "image": "drink_ice"},
+        {"name": "Coffee", "price": 11.2, "image": "coffee"},
+        {"name": "Lager", "price": 6.17, "image": "beer"},
+        {"name": "Mocha", "price": 5.22, "image": "coffee_chocolate"},
+        {"name": "Fruit Juice", "price": 5.44, "image": "box"},
+        {"name": "Sports Drink", "price": 6.05, "image": "box_lemon"},
+        {"name": "Premium Vodka", "price": 19.34, "image": "cocktail"},
+        {"name": "Bourbon", "price": 17.33, "image": "glass"},
+        {"name": "Cider", "price": 6.33, "image": "beer"},
+        {"name": "Lemonade", "price": 9.33, "image": "drink_lemon"},
+        {"name": "Large Drink", "price": 8.45, "image": "drink"},
+        {"name": "Medium Drink", "price": 6.99, "image": "drink"},
+        {"name": "Cola", "price": 4.33, "image": "drink"},
+        {"name": "Rainbow Milkshake", "price": 8.33, "image": "milkshake_rainbow"},
+        {"name": "Small Drink", "price": 3.45, "image": "drink"},
+        {"name": "Lemon Iced Tea", "price": 7.33, "image": "tea_lemon"},
+        {"name": "Lemon-Lime Soda", "price": 3.3, "image": "drink_lemon"},
+        {"name": "Iced Green Tea", "price": 15.33, "image": "tea_ice"},
+        {"name": "Vodka", "price": 15.65, "image": "cocktail"},
+        {"name": "Water", "price": 5.03, "image": "water"},
+        {"name": "Cereal Milkshake", "price": 5.33, "image": "milkshake_wheat"},
+        {"name": "Wine", "price": 15.33, "image": "wine"}
+      ]
+    }
+  ]
+}

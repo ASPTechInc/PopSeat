@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Runs before every commit. Skip it in an emergency with `git commit --no-verify`.
+# Enable the hooks once per clone with: git config core.hooksPath .husky
+set -e
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- 'lib/*.dart' 'test/*.dart')
+[ -z "$files" ] && exit 0
+
+# Only checks, so it never changes files you have partly staged
+if ! dart format --output=none --set-exit-if-changed $files; then
+    echo "Run: dart run import_sorter:main && dart format lib test" >&2
+    exit 1
+fi
+flutter analyze
