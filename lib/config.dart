@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
 // SPDX-License-Identifier: MIT
+import 'package:material_ui/material_ui.dart';
 
 const String appName = 'PopSeat';
 
@@ -12,3 +13,6 @@ const String repository = 'https://github.com/ASPTechInc/PopSeat';
 /// stores deliver updates themselves, so the updater is left out of the
 /// application.
 const bool isFdroidBuild = bool.fromEnvironment('FDROID_BUILD');
+
+/// The British English locale used throughout the application.
+const Locale locale = Locale('en', 'GB');

@@ -40,7 +40,7 @@ String seatNumber = '';
 /// includes. Flutter adds the licences of the packages.
 Stream<LicenseEntry> bundledLicences() async* {
   const files = {
-    'PopSeat': 'LICENSE',
+    appName: 'LICENSE',
     'Noto Emoji (drawings)': 'LICENSES/Apache-2.0.txt',
     'Poppins and Pacifico (fonts)': 'LICENSES/OFL-1.1.txt',
   };
@@ -59,9 +59,8 @@ class MyApp extends StatelessWidget {
       builder: (context, child) => MaterialApp(
         title: appName,
         debugShowCheckedModeBanner: false,
-        // British wording in Flutter's own pages, such as the licence list
-        locale: const Locale('en', 'GB'),
-        supportedLocales: const [Locale('en', 'GB')],
+        locale: locale,
+        supportedLocales: const [locale],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: appTheme(Brightness.light),
         darkTheme: appTheme(Brightness.dark),
