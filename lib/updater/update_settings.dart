@@ -37,8 +37,8 @@ class UpdateSettings extends StatelessWidget {
               secondary: const Icon(Icons.update),
               title: const Text('Update automatically'),
               subtitle: const Text(
-                'Checks GitHub once a day and installs new versions when you '
-                'leave the application',
+                'A daily check is performed and new versions are installed '
+                'when you leave the application',
               ),
               value: updater.isAutomatic,
               onChanged: (value) => updater.isAutomatic = value,
@@ -48,7 +48,7 @@ class UpdateSettings extends StatelessWidget {
               leading: Icon(isReady ? Icons.install_mobile : Icons.refresh),
               title: Text(isReady ? 'Install the update' : 'Check for updates'),
               subtitle: Text(switch (updater.status) {
-                UpdateStatus.idle => 'Looks on GitHub now',
+                UpdateStatus.idle => '',
                 UpdateStatus.checking => 'Checking…',
                 UpdateStatus.upToDate => 'You have the newest version.',
                 UpdateStatus.downloading =>

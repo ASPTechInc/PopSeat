@@ -86,7 +86,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Order server removed.'), findsOneWidget);
     expect(settings.server, isEmpty);
-    expect(menu.value.currency, '¥');
+    expect(menu.value.currency, '£');
   });
 
   testWidgets('switches to the dark theme', (tester) async {
@@ -122,7 +122,7 @@ void main() {
     testWidgets('are saved and restored with a .backup file', (tester) async {
       cart.add(menu.value.products.first, 2);
       await openSettings(tester);
-      await tapText(tester, 'Save a backup');
+      await tapText(tester, 'Create a backup');
       expect(find.text('Backup saved.'), findsOneWidget);
       expect(files.name, endsWith('.backup'));
 
@@ -181,7 +181,7 @@ void main() {
     testWidgets('say when the phone cannot save or read', (tester) async {
       files.error = PlatformException(code: 'no_space');
       await openSettings(tester);
-      await tapText(tester, 'Save a backup');
+      await tapText(tester, 'Create a backup');
       expect(find.text('The backup could not be saved.'), findsOneWidget);
       await tapText(tester, 'Restore a backup');
       expect(find.text('The backup could not be read.'), findsOneWidget);
@@ -190,7 +190,7 @@ void main() {
     testWidgets('can be cancelled', (tester) async {
       files.cancelsSaving = true;
       await openSettings(tester);
-      await tapText(tester, 'Save a backup');
+      await tapText(tester, 'Create a backup');
       await tapText(tester, 'Restore a backup'); // Nothing is picked
       expect(find.byType(AlertDialog), findsNothing);
       expect(find.byType(SnackBar), findsNothing);
