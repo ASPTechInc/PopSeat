@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
 # SPDX-License-Identifier: MIT
 
-FROM alpine:3.22
+FROM alpine:3.25
 
 ARG TARGETARCH=amd64
 ARG PB_VERSION=0.40.6
