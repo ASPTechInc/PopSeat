@@ -16,6 +16,7 @@ SPDX-License-Identifier = "MIT"
 # are resized and combined, which is a change under section 4 of the licence.
 [[annotations]]
 path = [
+  ".github/social-preview.png",
   "assets/icon/**",
   "assets/images/**",
   "assets/screenshots/**",

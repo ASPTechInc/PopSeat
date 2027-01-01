@@ -121,6 +121,19 @@ Ideas for later versions. [Contributions](CONTRIBUTING.md) are welcome:
 | :---: | :---: | :---: |
 | <img alt="Backup and About, dark theme" src="assets/screenshots/dark-theme/about-screen-dark.png" width="200" /> | <img alt="What's new, dark theme" src="assets/screenshots/dark-theme/whats-new-screen-dark.png" width="200" /> | <img alt="Privacy policy, dark theme" src="assets/screenshots/dark-theme/privacy-screen-dark.png" width="200" /> |
 
+### Retake the screenshots
+
+After changing the interface, run this to replace the screenshots here and in the store listing:
+
+```bash
+./scripts/take_screenshots.sh
+```
+
+It installs a version of the application with example data on an Android emulator and removes it afterwards.
+It needs the Android SDK, Python 3 and Pillow (`python3 -m pip install Pillow`). If a screen is added or
+renamed, update the list in [`tool/screenshots_app.dart`](tool/screenshots_app.dart). The pictures for the
+store are chosen in [`scripts/screenshots.conf`](scripts/screenshots.conf).
+
 ---
 
 ## Project structure
@@ -143,7 +156,8 @@ assets/images/                 Product drawings and background
 assets/icon/                   Application icon
 fonts/                         Poppins and Pacifico
 test/                          Widget and unit tests
-scripts/                       Run on Android, start an emulator, FOSS audit
+tool/                          Opens every screen, for the screenshots
+scripts/                       Run on Android, start an emulator, take screenshots, FOSS audit
 .husky/                        Git pre-commit and pre-push hooks
 ```
 
