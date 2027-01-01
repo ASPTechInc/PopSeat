@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Looks for security problems in the code with CodeQL. The results are in the
+# repository's Security tab.
+#
+# GitHub's default setup cannot be used: it builds the Android project without
+# Flutter, which fails. It must be off, or GitHub refuses the results from here.
+# CodeQL does not support Dart. Swift is left out because ios/ only holds
+# Flutter's template code.
+# Actions are pinned to a commit, because a tag can be moved to other code.
+# Dependabot updates the commit and the version next to it.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly, because CodeQL learns to find new problems
+    - cron: "23 4 * * 1"
+
+# The least access that the jobs need
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    name: Analyse (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # To send the results
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            build-mode: none
+          - language: javascript-typescript
+            build-mode: none
+          - language: python
+            build-mode: none
+          - language: java-kotlin
+            build-mode: manual
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 17
+        if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Flutter
+        if: matrix.language == 'java-kotlin'
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: "3.50.4"
+          channel: "stable"
+          cache: true
+
+      # Creates local.properties and the Gradle wrapper, which Git ignores
+      - name: Prepare the Android project
+        if: matrix.language == 'java-kotlin'
+        run: |
+          flutter pub get
+          flutter build apk --debug --config-only
+
+      # CodeQL cannot read code from the newest Kotlin yet, so this check builds
+      # with an older one. Remove this step when CodeQL supports the version in
+      # android/settings.gradle.kts.
+      - name: Use a Kotlin version that CodeQL supports
+        if: matrix.language == 'java-kotlin'
+        run: |
+          sed -i -E 's/(org\.jetbrains\.kotlin\.android"\) version )"[^"]+"/\1"2.4.20"/' android/settings.gradle.kts
+          grep -q '"2.4.20"' android/settings.gradle.kts
+
+      - name: Start CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      # CodeQL reads the code while it is compiled, so nothing may come from a cache
+      - name: Compile the Kotlin and Java code
+        if: matrix.language == 'java-kotlin'
+        working-directory: android
+        run: ./gradlew :app:compileDebugJavaWithJavac --no-daemon --no-build-cache --rerun-tasks
+
+      - name: Analyse
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"

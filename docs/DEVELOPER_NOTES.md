@@ -153,7 +153,7 @@ flutter analyze && flutter test
 
 The project uses Flutter 3.50.4. When you change it, update the version in all of these:
 
-- `.github/workflows/ci.yml`, `foss_audit.yml` and `release.yml`
+- `.github/workflows/ci.yml`, `codeql.yml`, `foss_audit.yml` and `release.yml`
 - `metadata/com.asptechinc.popseat.yml`
 
 The Android Gradle Plugin and Kotlin versions are in `android/settings.gradle.kts` and the Gradle
