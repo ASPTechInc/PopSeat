@@ -194,7 +194,9 @@ class _SettingsPageState extends State<SettingsPage> {
             onSubmitted: (_) => _checking ? null : _saveServer(),
             decoration: InputDecoration(
               hintText: 'https://orders.example.com',
-              helperText: "Your cinema's address. Leave empty for the sample.",
+              helperText:
+                  'Enter the web address of a cinema. Leave empty '
+                  'to use the default sample address.',
               helperMaxLines: 2,
               errorText: _error,
               errorMaxLines: 2,
@@ -229,14 +231,14 @@ class _SettingsPageState extends State<SettingsPage> {
           const Text('Backup', style: h4),
           _tile(
             Icons.save_alt,
-            'Save a backup',
-            'Your settings and cart, in a .backup file',
+            'Create a backup',
+            'Save the application\'s settings and cart',
             _saveBackup,
           ),
           _tile(
             Icons.settings_backup_restore,
             'Restore a backup',
-            'Replaces your settings and cart',
+            'Replaces your current settings and cart',
             _restoreBackup,
           ),
           const SizedBox(height: 24),
@@ -244,7 +246,7 @@ class _SettingsPageState extends State<SettingsPage> {
           _tile(
             Icons.new_releases_outlined,
             "What's new",
-            'Version $appVersion',
+            'Version: $appVersion',
             () => _show(const WhatsNewPage()),
           ),
           _tile(
@@ -261,13 +263,14 @@ class _SettingsPageState extends State<SettingsPage> {
           _tile(
             Icons.balance,
             'Licence',
-            'Free software under the MIT licence',
+            null,
             () => _show(const DocumentPage(title: 'Licence', asset: 'LICENSE')),
           ),
           _tile(
             Icons.description_outlined,
             'Open source licences',
-            'Packages, fonts and drawings in the application',
+            'Licences of packages, fonts and drawings '
+                'used in the application',
             () => showLicensePage(
               context: context,
               applicationName: appName,
@@ -277,14 +280,14 @@ class _SettingsPageState extends State<SettingsPage> {
           _tile(
             Icons.code,
             'Source code',
-            'Opens GitHub in your browser',
+            null,
             () => _open(repository),
             external: true,
           ),
           _tile(
             Icons.bug_report_outlined,
             'Report a problem',
-            'Opens GitHub in your browser',
+            null,
             () => _open('$repository/issues'),
             external: true,
           ),

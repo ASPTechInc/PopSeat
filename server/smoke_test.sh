@@ -33,7 +33,7 @@ done
 
 NEW="$URL/api/cinema/orders"
 expect 200 "serves the menu" "$URL/api/cinema/menu"
-[[ "$(field currency)" == "¥" ]] || { echo "FAILED: wrong menu"; exit 1; }
+[[ "$(field currency)" == "£" ]] || { echo "FAILED: wrong menu"; exit 1; }
 KEY="$(new_key)"
 ORDER="{\"key\":\"$KEY\",\"seat\":\"$SEAT\",\"items\":[{\"name\":\"Coffee\",\"quantity\":2,\"price\":0.01}]}"
 expect 201 "accepts an order" "$NEW" -d "$ORDER"

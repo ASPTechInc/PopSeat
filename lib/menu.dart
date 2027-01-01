@@ -79,7 +79,7 @@ class Menu {
     ];
   }
 
-  String formatPrice(double price) => '${price.toStringAsFixed(2)} $currency';
+  String formatPrice(double price) => '$currency${price.toStringAsFixed(2)}';
 }
 
 /// The menu in use: the bundled sample or the one from the order server.

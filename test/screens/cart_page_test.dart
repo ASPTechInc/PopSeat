@@ -42,16 +42,16 @@ void main() {
 
   testWidgets('shows prices and changes and removes products', (tester) async {
     await openCart(tester);
-    expect(find.text('22.40 ¥'), findsOneWidget);
-    expect(find.text('26.90 ¥'), findsOneWidget);
+    expect(find.text('£22.40'), findsOneWidget);
+    expect(find.text('£26.90'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Increase').first);
     await tester.pump();
-    expect(find.text('38.10 ¥'), findsOneWidget);
+    expect(find.text('£38.10'), findsOneWidget);
 
     await tapTooltip(tester, 'Remove Coffee');
     expect(find.text('Coffee'), findsNothing);
-    expect(find.text('4.50 ¥'), findsNWidgets(2)); // The line and the total
+    expect(find.text('£4.50'), findsNWidgets(2)); // The line and the total
 
     await tapTooltip(tester, 'Remove Cake Slice');
     expect(find.text('Your cart is empty.'), findsOneWidget);
@@ -67,7 +67,7 @@ void main() {
     await tapText(tester, 'Checkout');
 
     // The total comes from the server, not from the application
-    expect(find.text('Order placed: 30.00 ¥'), findsOneWidget);
+    expect(find.text('Order placed: £30.00'), findsOneWidget);
     expect(find.byType(Dashboard), findsOneWidget);
     expect(cart.isEmpty, isTrue);
   });

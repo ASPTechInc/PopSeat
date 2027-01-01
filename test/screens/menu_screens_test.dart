@@ -69,7 +69,7 @@ void main() {
     testWidgets('opens the website and keeps the tab', (tester) async {
       await openDashboard(tester);
       await tapText(tester, 'Showtime');
-      expect(launcher.opened, ['https://www.palaceamusement.com/']);
+      expect(launcher.opened, ['https://studio.blender.org/films/']);
       expect(find.text('Jumbo Popcorn'), findsOneWidget);
     });
 
@@ -95,7 +95,7 @@ void main() {
       OrderServer.client = MockClient((_) async => jsonReply(smallMenu));
       await openDashboard(tester);
       expect(find.text('Specials'), findsOneWidget);
-      expect(find.text('4.50 €'), findsOneWidget);
+      expect(find.text('€4.50'), findsOneWidget);
       expect(find.text('Jumbo Popcorn'), findsNothing);
       // Its drawing is not in the application, so an icon is shown instead
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));

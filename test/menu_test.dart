@@ -57,7 +57,7 @@ void main() {
 
     test('sets the currency and website', () {
       final menu = parse({});
-      expect(menu.formatPrice(4.5), '4.50 €');
+      expect(menu.formatPrice(4.5), '€4.50');
       expect(menu.website, Uri.parse('https://cinema.example.com/'));
     });
 

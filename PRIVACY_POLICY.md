@@ -61,7 +61,7 @@ Your seat number and cart are not sent if you do not check out.
 ## Showtime
 
 The **Showtime** tab opens the cinema's website in a browser inside the application. The address comes from the order
-server; the sample menu opens https://www.palaceamusement.com/. That website's own privacy policy
+server; the sample menu opens https://studio.blender.org/films/. That website's own privacy policy
 applies. **Source code** and **Report a problem** in
 Settings open GitHub in your browser.
 

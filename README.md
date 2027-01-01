@@ -58,7 +58,7 @@ Give the repository a star if you like what you see.
   sent
 - **Cart**: change quantities, remove products, see the total and check out
 - **Showtime**: opens the cinema's website in a browser inside the application. The sample menu opens
-  [Palace Amusement](https://www.palaceamusement.com/)
+  [Blender Studio films](https://studio.blender.org/films/)
 - **Your order server**: set its address in the application. The menu, prices, currency and website come
   from the server, so a cinema does not need a separate version of the application
 - **Themes**: system, light or dark
@@ -95,30 +95,30 @@ Ideas for later versions. [Contributions](CONTRIBUTING.md) are welcome:
 
 ### Light theme
 
-| **Seat number** | **Combos** | **Sweets** | **Drinks** |
-| :---: | :---: | :---: | :---: |
+|                                                   **Seat number**                                                    |                                                 **Combos**                                                 |                                                 **Sweets**                                                 |                                                 **Drinks**                                                 |
+| :------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------: |
 | <img alt="Seat number, light theme" src="assets/screenshots/light-theme/seat-number-screen-light.png" width="200" /> | <img alt="Combos, light theme" src="assets/screenshots/light-theme/combos-screen-light.png" width="200" /> | <img alt="Sweets, light theme" src="assets/screenshots/light-theme/sweets-screen-light.png" width="200" /> | <img alt="Drinks, light theme" src="assets/screenshots/light-theme/drinks-screen-light.png" width="200" /> |
 
-| **Search** | **Product** | **Cart and checkout** | **Settings: server, theme, updates** |
-| :---: | :---: | :---: | :---: |
+|                                                 **Search**                                                 |                                                 **Product**                                                  |                                                **Cart and checkout**                                                |                                                  **Settings: server, theme, updates**                                                  |
+| :--------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------: |
 | <img alt="Search, light theme" src="assets/screenshots/light-theme/search-screen-light.png" width="200" /> | <img alt="Product, light theme" src="assets/screenshots/light-theme/product-screen-light.png" width="200" /> | <img alt="Cart and checkout, light theme" src="assets/screenshots/light-theme/cart-screen-light.png" width="200" /> | <img alt="Settings: server, theme, updates, light theme" src="assets/screenshots/light-theme/settings-screen-light.png" width="200" /> |
 
-| **Backup and About** | **What's new** | **Privacy policy** |
-| :---: | :---: | :---: |
+|                                                **Backup and About**                                                 |                                                  **What's new**                                                   |                                                 **Privacy policy**                                                  |
+| :-----------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: |
 | <img alt="Backup and About, light theme" src="assets/screenshots/light-theme/about-screen-light.png" width="200" /> | <img alt="What's new, light theme" src="assets/screenshots/light-theme/whats-new-screen-light.png" width="200" /> | <img alt="Privacy policy, light theme" src="assets/screenshots/light-theme/privacy-screen-light.png" width="200" /> |
 
 ### Dark theme
 
-| **Seat number** | **Combos** | **Sweets** | **Drinks** |
-| :---: | :---: | :---: | :---: |
+|                                                  **Seat number**                                                  |                                               **Combos**                                                |                                               **Sweets**                                                |                                               **Drinks**                                                |
+| :---------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
 | <img alt="Seat number, dark theme" src="assets/screenshots/dark-theme/seat-number-screen-dark.png" width="200" /> | <img alt="Combos, dark theme" src="assets/screenshots/dark-theme/combos-screen-dark.png" width="200" /> | <img alt="Sweets, dark theme" src="assets/screenshots/dark-theme/sweets-screen-dark.png" width="200" /> | <img alt="Drinks, dark theme" src="assets/screenshots/dark-theme/drinks-screen-dark.png" width="200" /> |
 
-| **Search** | **Product** | **Cart and checkout** | **Settings: server, theme, updates** |
-| :---: | :---: | :---: | :---: |
+|                                               **Search**                                                |                                                **Product**                                                |                                              **Cart and checkout**                                               |                                                **Settings: server, theme, updates**                                                 |
+| :-----------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------: |
 | <img alt="Search, dark theme" src="assets/screenshots/dark-theme/search-screen-dark.png" width="200" /> | <img alt="Product, dark theme" src="assets/screenshots/dark-theme/product-screen-dark.png" width="200" /> | <img alt="Cart and checkout, dark theme" src="assets/screenshots/dark-theme/cart-screen-dark.png" width="200" /> | <img alt="Settings: server, theme, updates, dark theme" src="assets/screenshots/dark-theme/settings-screen-dark.png" width="200" /> |
 
-| **Backup and About** | **What's new** | **Privacy policy** |
-| :---: | :---: | :---: |
+|                                               **Backup and About**                                               |                                                 **What's new**                                                 |                                                **Privacy policy**                                                |
+| :--------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: |
 | <img alt="Backup and About, dark theme" src="assets/screenshots/dark-theme/about-screen-dark.png" width="200" /> | <img alt="What's new, dark theme" src="assets/screenshots/dark-theme/whats-new-screen-dark.png" width="200" /> | <img alt="Privacy policy, dark theme" src="assets/screenshots/dark-theme/privacy-screen-dark.png" width="200" /> |
 
 ### Retake the screenshots
