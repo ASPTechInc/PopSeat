@@ -58,6 +58,7 @@ class MyApp extends StatelessWidget {
       listenable: settings,
       builder: (context, child) => MaterialApp(
         title: appName,
+        debugShowCheckedModeBanner: false,
         // British wording in Flutter's own pages, such as the licence list
         locale: const Locale('en', 'GB'),
         supportedLocales: const [Locale('en', 'GB')],
